@@ -1,0 +1,47 @@
+# Exp 7: Noise Prior Ablation — Pure Physics noise estimator (no local residual CNN)
+exp_name: exp7_noise_pure_phys
+seed: 42
+model:
+  channels: [36, 36, 72, 144]
+  heads: [1, 2, 4, 8]
+  norm: false
+  use_sa_hvi: true
+  use_hncd: true
+  use_snr_gci: true
+  fix_cidnet_skip: false
+  sa_hvi_hidden: 16
+  p_min: 0.15
+  p_max: 1.0
+  p_init: 0.2
+  noise_hidden: 16
+  noise_mode: pure_physics
+loss:
+  l1_weight: 1.0
+  ssim_weight: 0.5
+  edge_weight: 5.0
+  percep_weight: 0.01
+  use_vgg: true
+  hvi_weight: 1.0
+  use_icw: true
+  icw_tau: 0.2
+  icw_weight: 0.5
+  tv_weight: 0.01
+data:
+  dataset: LOLv1
+  train_low: ./datasets/LOLv1/our485/low
+  train_high: ./datasets/LOLv1/our485/high
+  val_low: ./datasets/LOLv1/eval15/low
+  val_high: ./datasets/LOLv1/eval15/high
+  crop_size: 256
+  batch_size: 8
+  num_workers: 2
+  cache_in_ram: true
+train:
+  epochs: 150
+  warmup_epochs: 3
+  lr: 1.0e-4
+  min_lr: 1.0e-7
+  grad_clip: 1.0
+  val_every: 5
+  save_every: 5
+  amp: auto

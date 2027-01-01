@@ -1,0 +1,53 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model weights & checkpoints (DO NOT commit binary weights)
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.h5
+weights/
+checkpoints/
+pretrained/
+
+# Datasets & archives
+datasets/
+Dataset/
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Training runs, evaluation logs & temporary artifacts
+runs/
+work_dirs/
+eval_outputs/
+outputs/
+logs/
+dist/
+*.log
+wandb/
+tb_logs/
+
+# Notebooks & OS/IDE clutter
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,47 @@
+# Full Benchmark: SID Sony-Total-Dark (Extreme Darkness & Chroma Noise — highlights HNCD + SNR-GCI)
+exp_name: full_sid_total_dark
+seed: 42
+model:
+  channels: [36, 36, 72, 144]
+  heads: [1, 2, 4, 8]
+  norm: false
+  use_sa_hvi: true
+  use_hncd: true
+  use_snr_gci: true
+  fix_cidnet_skip: false
+  sa_hvi_hidden: 16
+  p_min: 0.15
+  p_max: 1.0
+  p_init: 0.2
+  noise_hidden: 16
+  noise_mode: physics_hybrid
+loss:
+  l1_weight: 1.0
+  ssim_weight: 0.5
+  edge_weight: 5.0
+  percep_weight: 0.01
+  use_vgg: true
+  hvi_weight: 1.0
+  use_icw: true
+  icw_tau: 0.2
+  icw_weight: 0.5
+  tv_weight: 0.01
+data:
+  dataset: SID-Sony-Total-Dark
+  train_low: ./datasets/SID/train/low
+  train_high: ./datasets/SID/train/high
+  val_low: ./datasets/SID/eval/low
+  val_high: ./datasets/SID/eval/high
+  crop_size: 256
+  batch_size: 8
+  num_workers: 2
+  cache_in_ram: false
+train:
+  epochs: 180
+  warmup_epochs: 5
+  lr: 1.0e-4
+  min_lr: 1.0e-7
+  grad_clip: 1.0
+  val_every: 10
+  save_every: 10
+  amp: auto
