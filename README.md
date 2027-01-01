@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Official PyTorch implementation of **"Noise-Aware Spatially-Adaptive HVI Network for Low-Light Image Enhancement"** (*NA-CIDNet*).
+PyTorch implementation of **"Noise-Aware Spatially-Adaptive HVI Network for Low-Light Image Enhancement"** (*NA-CIDNet*).
 
 > **Overview:** Low-light image enhancement in the Horizontal/Vertical–Intensity (HVI) color space suffers from an inherent **forward–inverse ($1/C_k$) SNR contradiction** under spatially non-uniform illumination and **symmetric cross-branch chroma noise leakage** in extreme darkness. **NA-CIDNet** resolves these coupled bottlenecks atop HVI-CIDNet while adding only **+5,292 parameters (+0.27%, 1.981M total)** and **+0.049 GMACs (+0.60%, 8.228 GMACs at $256\times256$)**.
 
@@ -84,11 +84,7 @@ NA-CIDNet/
 ├── tools/                    # CLI entry points for training, evaluation, map visualization, ExDark & LaTeX
 ├── requirements.txt
 └── LICENSE
-```
 
-> **Note on Checkpoints & Datasets:** Pretrained `.pth` model weights and benchmark datasets are intentionally excluded from this repository to keep version control lightweight. All experiments can be reproduced directly from the provided `configs/*.yaml` files.
-
----
 
 ## Installation
 
@@ -226,22 +222,6 @@ python tools/export_latex_tables.py \
   --out_tex eval_outputs/tab_ablation.tex
 ```
 
----
-
-## Citation
-
-If you find NA-CIDNet useful for your research, please consider citing our work:
-
-```bibtex
-@article{nacidnet2026,
-  title   = {Noise-Aware Spatially-Adaptive HVI Network for Low-Light Image Enhancement},
-  author  = {First Author and Second Author and Third Author},
-  journal = {Submitted to Springer Nature},
-  year    = {2026}
-}
-```
-
----
 
 ## Acknowledgments
 
